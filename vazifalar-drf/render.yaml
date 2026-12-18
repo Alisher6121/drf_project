@@ -1,0 +1,18 @@
+# Render Blueprint: GitHub'dagi repo'ni Render'ga ulaganda
+# shu fayl bo'yicha veb-servis avtomatik yaratiladi.
+services:
+  - type: web
+    name: vazifalar
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn core.wsgi:application
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false   # Render shu qiymatni sizdan so'raydi (admin paroli)

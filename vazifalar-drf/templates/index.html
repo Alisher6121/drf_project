@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vazifalar doskasi — Jamoaviy loyihalar uchun kanban doska</title>
+  <meta name="description" content="Jamoaviy loyihalar uchun kanban doska">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Inter:wght@400;700&display=swap">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="shell-sidebar layout-board">
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="logo">✅</span>Vazifalar doskasi</a>
+      <p class="tagline">Jamoaviy loyihalar uchun kanban doska</p>
+      <form id="filters" class="filters stack" role="search">
+          <input type="search" name="search" placeholder="Qidirish: vazifa, loyiha" aria-label="Qidiruv">
+          <select name="project" aria-label="Loyiha"><option value="">Barcha loyihalar</option></select>
+          <select name="priority" aria-label="Muhimlik"><option value="">Muhimlik: hammasi</option><option value="low">Past</option><option value="medium">O'rta</option><option value="high">Yuqori</option></select>
+          <select name="ordering" aria-label="Saralash"><option value="">Saralash: yangilari</option><option value="priority">Muhimlik ↑</option><option value="-priority">Muhimlik ↓</option><option value="due_date">Muddat ↑</option><option value="-due_date">Muddat ↓</option></select>
+      </form>
+      
+      <nav class="side-links"><a href="/api/docs/">Swagger</a> · <a href="/api/redoc/">Redoc</a> · <a href="/api/">API</a> · <a href="/admin/">Admin</a></nav>
+    </aside>
+
+    <main class="content">
+      <header class="content-head">
+        <h1>Vazifalar</h1>
+        <div id="userBox" class="user-box"></div>
+      </header>
+      <div id="list" class="list board"></div>
+      <nav id="pager" class="pager" aria-label="Sahifalar"></nav>
+    </main>
+  </div>
+
+  <dialog id="modal" class="modal">
+    <button class="modal-close" data-close aria-label="Yopish">×</button>
+    <div id="modalBody"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
